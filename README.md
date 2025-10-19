@@ -1,94 +1,119 @@
-# 10x Astro Starter
+# land-scope (Land scope)
 
-A modern, opinionated starter template for building fast, accessible, and AI-friendly web applications.
+[![Version](https://img.shields.io/badge/version-0.0.1-blue.svg)](https://github.com/your-org/land-scope/releases) [![Build Status](https://img.shields.io/github/actions/workflow/status/your-org/land-scope/ci.yml?branch=master)](#) [![License](https://img.shields.io/badge/license-MIT-green.svg)](#license)
+
+## Project Description
+
+land-scope (Land scope) is an AI-powered, responsive web application that automates the acquisition, analysis, and personalized evaluation of building plots. It aggregates data from multiple public sources—geoportals, land registers, local zoning plans, media availability, and nearby services—to deliver comprehensive insights tailored to each user’s preferences. The MVP focuses exclusively on the Pomeranian Voivodeship, offering a time-saving, simplified plot-analysis experience for first-time or repeat buyers of single-family-home lots.
+
+## Table of Contents
+
+1. [Tech Stack](#tech-stack)  
+2. [Getting Started](#getting-started)  
+3. [Available Scripts](#available-scripts)  
+4. [Project Scope](#project-scope)  
+5. [Project Status](#project-status)  
+6. [License](#license)  
 
 ## Tech Stack
 
-- [Astro](https://astro.build/) v5.5.5 - Modern web framework for building fast, content-focused websites
-- [React](https://react.dev/) v19.0.0 - UI library for building interactive components
-- [TypeScript](https://www.typescriptlang.org/) v5 - Type-safe JavaScript
-- [Tailwind CSS](https://tailwindcss.com/) v4.0.17 - Utility-first CSS framework
+- **Frontend**  
+  - Astro 5  
+  - React 19  
+  - TypeScript 5  
+  - Tailwind 4  
+  - Shadcn/ui  
 
-## Prerequisites
+- **Backend**  
+  - Supabase (PostgreSQL, SDK, built-in authentication)  
 
-- Node.js v22.14.0 (as specified in `.nvmrc`)
-- npm (comes with Node.js)
+- **AI Integration**  
+  - Openrouter.ai (multi-model access, cost limits)  
+
+- **CI/CD & Hosting**  
+  - GitHub Actions  
+  - DigitalOcean (Docker)  
 
 ## Getting Started
 
-1. Clone the repository:
+### Prerequisites
+
+- Node.js 22.14.0  
+- npm or yarn  
+- A Supabase project (to store user data and analyses)
+
+### Installation
 
 ```bash
-git clone https://github.com/przeprogramowani/10x-astro-starter.git
-cd 10x-astro-starter
-```
+# Clone the repository
+git clone https://github.com/your-org/land-scope.git
+cd land-scope
 
-2. Install dependencies:
-
-```bash
+# Install dependencies
 npm install
 ```
 
-3. Run the development server:
+### Environment Variables
+
+Create a `.env` file in the project root with the following variables:
+
+```env
+SUPABASE_URL=https://your-supabase-url.supabase.co
+SUPABASE_ANON_KEY=your-anon-public-key
+```
+
+### Running Locally
 
 ```bash
 npm run dev
 ```
 
-4. Build for production:
-
-```bash
-npm run build
-```
+Your application will be available at `http://localhost:3000`.
 
 ## Available Scripts
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Fix ESLint issues
+| Script           | Description                                     |
+| ---------------- | ----------------------------------------------- |
+| `npm run dev`    | Start the development server (`astro dev`)       |
+| `npm run build`  | Build the production site (`astro build`)        |
+| `npm run preview`| Preview the production build (`astro preview`)   |
+| `npm run astro`  | Run any Astro CLI command                       |
+| `npm run lint`   | Run ESLint on all files                         |
+| `npm run lint:fix`| Run ESLint and auto-fix issues                 |
+| `npm run format` | Format code with Prettier                       |
 
-## Project Structure
+## Project Scope
 
-```md
-.
-├── src/
-│   ├── layouts/    # Astro layouts
-│   ├── pages/      # Astro pages
-│   │   └── api/    # API endpoints
-│   ├── components/ # UI components (Astro & React)
-│   └── assets/     # Static assets
-├── public/         # Public assets
-```
+**MVP Features**  
+- User registration and login (email/password)  
+- User preferences (location size, soil type, media access, plot size, surroundings)  
+- Plot search by ewidencyjny number, obręb, city (optional address autocomplete)  
+- Real-time data fetching (no cache) from:
+  - Geoportal (geodetic data)  
+  - Land registers  
+  - Local zoning plans (MPZP)  
+  - Media availability  
+  - Nearby services (shops, schools, transport, etc.)  
+- AI-driven aggregation and personalized categorical ratings (Excellent/Good/Poor)  
+- Multi-stage progress bar for data fetching & analysis  
+- Saving & deleting plot analyses (dashboard view)  
+- Responsive design; mobile-friendly  
 
-## AI Development Support
+**Limitations**  
+- Geographic scope: Pomeranian Voivodeship only  
+- No mobile apps, map visualizations, PDF export, or caching  
+- No side-by-side plot comparison, notes, tagging, or filtering  
+- Fully free; no usage limits in MVP  
 
-This project is configured with AI development tools to enhance the development experience, providing guidelines for:
+## Project Status
 
-- Project structure
-- Coding practices
-- Frontend development
-- Styling with Tailwind
-- Accessibility best practices
-- Astro and React guidelines
-
-### Cursor IDE
-
-The project includes AI rules in `.cursor/rules/` directory that help Cursor IDE understand the project structure and provide better code suggestions.
-
-### GitHub Copilot
-
-AI instructions for GitHub Copilot are available in `.github/copilot-instructions.md`
-
-### Windsurf
-
-The `.windsurfrules` file contains AI configuration for Windsurf.
-
-## Contributing
-
-Please follow the AI guidelines and coding practices defined in the AI configuration files when contributing to this project.
+- **Version:** 0.0.1 (MVP)  
+- **Document version:** 1.0 MVP  
+- **Created:** 13 October 2025  
+- **Status:** Active development; features and metrics tracking in place  
 
 ## License
 
-MIT
+This project is released under the [MIT License](LICENSE).
+
+---
